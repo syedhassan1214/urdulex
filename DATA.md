@@ -4,14 +4,15 @@
 
 | File | What it is |
 |---|---|
-| `data/clean/sections.jsonl` | 1,395 statute sections (id, act, chapter, section, title, text) from 7 Acts |
+| `data/clean/combined_legal_dataset.csv` | The source CSV from Zenodo (unchanged). `scripts/prepare.py` parses it into 1,395 sections (id, act, chapter, section, title, text) in `data/clean/sections.jsonl` |
+| `data/clean/Legal_QA_dataset_From_lawyers.csv`, `data/clean/manifest.csv` | Lawyer-answered Q&A rows and a manifest from the same source collection |
 | `data/qa/questions_clean.csv` | 5,266 everyday questions (English and Roman Urdu), each mapped to one section, with `split` (train / val / test) and `lang` |
 | `data/qa/test_review.csv` | AI review of the test split: 382 candidates, 339 kept (`keep=y`), 43 rejected |
 
 ## Where it comes from
 
 - **Statute text:** Pakistani Law Dataset, Ahmed, U. (2026), Zenodo, DOI 10.5281/zenodo.20509007, licence CC BY 4.0.
-- **Changes made by this project:** the source rows were parsed into sections (act, chapter, section number, title, text) and given ids; the act names were normalised. The legal text itself was not rewritten.
+- **Changes made by this project:** the source CSV is included unchanged. `scripts/prepare.py` parses its rows into sections (act, chapter, section number, title, text), gives them ids and normalises act names. The legal text itself is not rewritten.
 - **Questions:** drafted with an LLM per section, then filtered (28 removed for non-Latin script or a leaked "section N"). These are drafts, not lawyer-written questions.
 - **Test split:** the 339 test questions are **AI-reviewed, not human-verified.** A human spot-check is recommended.
 - **Split rule:** by section id (md5 hash), so questions about the same section never appear in both train and test. Train 3,952, validation 559, test 339.

@@ -34,12 +34,12 @@ Files: `my_tokenizer.py`, `my_model.py`, `my_train.py`, `my_retriever.py`, weigh
 
 | Path | Purpose |
 |---|---|
-| `scripts/prepare.py` | Rebuild sections from the Zenodo CSV (only needed if you start from the original dataset) |
+| `scripts/prepare.py` | Build `data/clean/sections.jsonl` (act, section, title, text) from `data/clean/combined_legal_dataset.csv` |
 | `scripts/draft_questions.py` | LLM-drafted lay questions per section (drafts only; the test set is AI-reviewed) |
 | `scripts/eval_retrieval.py` | Recall@1/5/10 and MRR for BM25 and the own model, per language |
 | `ulex/bm25.py` | BM25 implemented from scratch (baseline) |
 | `my_*.py`, `model.pt`, `vocab.json` | The own retriever and its trained weights |
-| `data/clean/sections.jsonl`, `data/qa/questions_clean.csv`, `data/qa/test_review.csv` | Sections, questions and the AI review of the test split (see `DATA.md`) |
+| `data/clean/combined_legal_dataset.csv`, `data/qa/questions_clean.csv`, `data/qa/test_review.csv` | Source dataset, questions and the AI review of the test split (see `DATA.md`) |
 | `rag/`, `rag.py` | Simple RAG demo: BM25 retrieval, then an LLM answers from the retrieved sections only |
 | `scripts/fetch_laws.py`, `extract_text.py` | Optional polite PDF downloader and text extractor (respects robots.txt) |
 | `GUIDE.md` | Step-by-step plan (in Roman Urdu) |
@@ -47,7 +47,7 @@ Files: `my_tokenizer.py`, `my_model.py`, `my_train.py`, `my_retriever.py`, weigh
 
 ## Data
 
-The section text comes from the Pakistani Law Dataset (Ahmed, U., 2026, Zenodo, DOI 10.5281/zenodo.20509007, licence CC BY 4.0). It is shared here under the same licence, with attribution: the rows were parsed into sections and given ids, the legal text itself was not rewritten. The files are in `data/clean/sections.jsonl`, `data/qa/questions_clean.csv` and `data/qa/test_review.csv`; see `DATA.md` for the full data card. Please cite the original dataset if you use this work.
+The section text comes from the Pakistani Law Dataset (Ahmed, U., 2026, Zenodo, DOI 10.5281/zenodo.20509007, licence CC BY 4.0). The source CSV is included in `data/clean/` under the same licence, with attribution; `scripts/prepare.py` parses it into sections and ids, and the legal text itself is not rewritten. The questions are in `data/qa/questions_clean.csv` and `data/qa/test_review.csv`; see `DATA.md` for the full data card. Please cite the original dataset if you use this work.
 
 The benchmark covers 1,395 sections from 7 Acts: PPC (502), CrPC (379), Police Law (186), Qanun-e-Shahadat (165), Transfer of Property (124), Limitation (28), MFLO (11). There are 5,266 drafted questions after removing 28 that used a non-Latin script or leaked the section number. The split is by section: train 3,952, validation 559, test 339 questions.
 
@@ -55,6 +55,7 @@ The benchmark covers 1,395 sections from 7 Acts: PPC (502), CrPC (379), Police L
 
 ```bash
 pip install -r requirements.txt
+python scripts/prepare.py                                     # builds data/clean/sections.jsonl
 python scripts/eval_retrieval.py                              # BM25 baseline on the reviewed test set
 python scripts/eval_retrieval.py --retriever my_retriever     # adds the own model and the fusion
 python rag.py search "notice to terminate a monthly lease"
