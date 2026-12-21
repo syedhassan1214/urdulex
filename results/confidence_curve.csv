@@ -1,0 +1,241 @@
+method,signal,coverage,precision
+BM25,score,0.0501,0.5882
+BM25,score,0.0737,0.6000
+BM25,score,0.0973,0.6061
+BM25,score,0.1239,0.5476
+BM25,score,0.1475,0.5600
+BM25,score,0.1711,0.5345
+BM25,score,0.1947,0.5152
+BM25,score,0.2212,0.4933
+BM25,score,0.2448,0.4699
+BM25,score,0.2684,0.4396
+BM25,score,0.2950,0.4500
+BM25,score,0.3186,0.4537
+BM25,score,0.3422,0.4397
+BM25,score,0.3658,0.4274
+BM25,score,0.3923,0.4211
+BM25,score,0.4159,0.4113
+BM25,score,0.4395,0.4094
+BM25,score,0.4631,0.4013
+BM25,score,0.4897,0.3916
+BM25,score,0.5133,0.3851
+BM25,score,0.5369,0.3846
+BM25,score,0.5605,0.3789
+BM25,score,0.5870,0.3618
+BM25,score,0.6106,0.3478
+BM25,score,0.6342,0.3488
+BM25,score,0.6578,0.3408
+BM25,score,0.6844,0.3276
+BM25,score,0.7080,0.3208
+BM25,score,0.7316,0.3145
+BM25,score,0.7552,0.3086
+BM25,score,0.7817,0.3019
+BM25,score,0.8053,0.2967
+BM25,score,0.8289,0.2918
+BM25,score,0.8525,0.2907
+BM25,score,0.8791,0.2919
+BM25,score,0.9027,0.2843
+BM25,score,0.9263,0.2771
+BM25,score,0.9499,0.2702
+BM25,score,0.9764,0.2628
+BM25,score,1.0000,0.2566
+BM25,margin,0.0501,0.7647
+BM25,margin,0.0737,0.7200
+BM25,margin,0.0973,0.6667
+BM25,margin,0.1239,0.6905
+BM25,margin,0.1475,0.6400
+BM25,margin,0.1711,0.6034
+BM25,margin,0.1947,0.6061
+BM25,margin,0.2212,0.5467
+BM25,margin,0.2448,0.5060
+BM25,margin,0.2684,0.4945
+BM25,margin,0.2950,0.4700
+BM25,margin,0.3186,0.4722
+BM25,margin,0.3422,0.4655
+BM25,margin,0.3658,0.4597
+BM25,margin,0.3923,0.4436
+BM25,margin,0.4159,0.4255
+BM25,margin,0.4395,0.4161
+BM25,margin,0.4631,0.4076
+BM25,margin,0.4897,0.4036
+BM25,margin,0.5133,0.3966
+BM25,margin,0.5369,0.3791
+BM25,margin,0.5605,0.3632
+BM25,margin,0.5870,0.3568
+BM25,margin,0.6106,0.3527
+BM25,margin,0.6342,0.3488
+BM25,margin,0.6578,0.3408
+BM25,margin,0.6844,0.3319
+BM25,margin,0.7080,0.3250
+BM25,margin,0.7316,0.3145
+BM25,margin,0.7552,0.3164
+BM25,margin,0.7817,0.3132
+BM25,margin,0.8053,0.3077
+BM25,margin,0.8289,0.2989
+BM25,margin,0.8525,0.2941
+BM25,margin,0.8791,0.2852
+BM25,margin,0.9027,0.2810
+BM25,margin,0.9263,0.2771
+BM25,margin,0.9499,0.2702
+BM25,margin,0.9764,0.2628
+BM25,margin,1.0000,0.2566
+Apna model,score,0.0501,0.5882
+Apna model,score,0.0737,0.4000
+Apna model,score,0.0973,0.3636
+Apna model,score,0.1239,0.3810
+Apna model,score,0.1475,0.3600
+Apna model,score,0.1711,0.3276
+Apna model,score,0.1947,0.3030
+Apna model,score,0.2212,0.3067
+Apna model,score,0.2448,0.2892
+Apna model,score,0.2684,0.2637
+Apna model,score,0.2950,0.2800
+Apna model,score,0.3186,0.2685
+Apna model,score,0.3422,0.2586
+Apna model,score,0.3658,0.2500
+Apna model,score,0.3923,0.2406
+Apna model,score,0.4159,0.2340
+Apna model,score,0.4395,0.2416
+Apna model,score,0.4631,0.2484
+Apna model,score,0.4897,0.2410
+Apna model,score,0.5133,0.2356
+Apna model,score,0.5369,0.2363
+Apna model,score,0.5605,0.2316
+Apna model,score,0.5870,0.2312
+Apna model,score,0.6106,0.2271
+Apna model,score,0.6342,0.2233
+Apna model,score,0.6578,0.2242
+Apna model,score,0.6844,0.2241
+Apna model,score,0.7080,0.2250
+Apna model,score,0.7316,0.2218
+Apna model,score,0.7552,0.2148
+Apna model,score,0.7817,0.2075
+Apna model,score,0.8053,0.2015
+Apna model,score,0.8289,0.1993
+Apna model,score,0.8525,0.1938
+Apna model,score,0.8791,0.1879
+Apna model,score,0.9027,0.1830
+Apna model,score,0.9263,0.1815
+Apna model,score,0.9499,0.1770
+Apna model,score,0.9764,0.1722
+Apna model,score,1.0000,0.1681
+Apna model,margin,0.0501,0.7059
+Apna model,margin,0.0737,0.6000
+Apna model,margin,0.0973,0.5152
+Apna model,margin,0.1239,0.4762
+Apna model,margin,0.1475,0.4600
+Apna model,margin,0.1711,0.3966
+Apna model,margin,0.1947,0.3788
+Apna model,margin,0.2212,0.3733
+Apna model,margin,0.2448,0.3614
+Apna model,margin,0.2684,0.3407
+Apna model,margin,0.2950,0.3300
+Apna model,margin,0.3186,0.3056
+Apna model,margin,0.3422,0.3017
+Apna model,margin,0.3658,0.2984
+Apna model,margin,0.3923,0.2857
+Apna model,margin,0.4159,0.2695
+Apna model,margin,0.4395,0.2617
+Apna model,margin,0.4631,0.2548
+Apna model,margin,0.4897,0.2530
+Apna model,margin,0.5133,0.2529
+Apna model,margin,0.5369,0.2418
+Apna model,margin,0.5605,0.2368
+Apna model,margin,0.5870,0.2261
+Apna model,margin,0.6106,0.2174
+Apna model,margin,0.6342,0.2140
+Apna model,margin,0.6578,0.2063
+Apna model,margin,0.6844,0.2026
+Apna model,margin,0.7080,0.1958
+Apna model,margin,0.7316,0.1935
+Apna model,margin,0.7552,0.1953
+Apna model,margin,0.7817,0.1962
+Apna model,margin,0.8053,0.1941
+Apna model,margin,0.8289,0.1922
+Apna model,margin,0.8525,0.1869
+Apna model,margin,0.8791,0.1812
+Apna model,margin,0.9027,0.1797
+Apna model,margin,0.9263,0.1783
+Apna model,margin,0.9499,0.1770
+Apna model,margin,0.9764,0.1722
+Apna model,margin,1.0000,0.1681
+BM25 + Apna model,score,0.0501,0.5882
+BM25 + Apna model,score,0.0737,0.6400
+BM25 + Apna model,score,0.0973,0.6061
+BM25 + Apna model,score,0.1239,0.6429
+BM25 + Apna model,score,0.1475,0.6200
+BM25 + Apna model,score,0.1711,0.6207
+BM25 + Apna model,score,0.1947,0.6212
+BM25 + Apna model,score,0.2212,0.6400
+BM25 + Apna model,score,0.2448,0.6265
+BM25 + Apna model,score,0.2684,0.6154
+BM25 + Apna model,score,0.2950,0.5900
+BM25 + Apna model,score,0.3186,0.5741
+BM25 + Apna model,score,0.3422,0.5431
+BM25 + Apna model,score,0.3658,0.5403
+BM25 + Apna model,score,0.3923,0.5113
+BM25 + Apna model,score,0.4159,0.4965
+BM25 + Apna model,score,0.4395,0.4899
+BM25 + Apna model,score,0.4631,0.4777
+BM25 + Apna model,score,0.4897,0.4759
+BM25 + Apna model,score,0.5133,0.4598
+BM25 + Apna model,score,0.5369,0.4560
+BM25 + Apna model,score,0.5605,0.4526
+BM25 + Apna model,score,0.5870,0.4472
+BM25 + Apna model,score,0.6106,0.4396
+BM25 + Apna model,score,0.6342,0.4279
+BM25 + Apna model,score,0.6578,0.4126
+BM25 + Apna model,score,0.6844,0.4009
+BM25 + Apna model,score,0.7080,0.4000
+BM25 + Apna model,score,0.7316,0.3992
+BM25 + Apna model,score,0.7552,0.3906
+BM25 + Apna model,score,0.7817,0.3774
+BM25 + Apna model,score,0.8053,0.3700
+BM25 + Apna model,score,0.8289,0.3630
+BM25 + Apna model,score,0.8525,0.3633
+BM25 + Apna model,score,0.8791,0.3557
+BM25 + Apna model,score,0.9027,0.3464
+BM25 + Apna model,score,0.9263,0.3376
+BM25 + Apna model,score,0.9499,0.3292
+BM25 + Apna model,score,0.9764,0.3202
+BM25 + Apna model,score,1.0000,0.3127
+BM25 + Apna model,margin,0.0501,0.1765
+BM25 + Apna model,margin,0.0737,0.3200
+BM25 + Apna model,margin,0.0973,0.3333
+BM25 + Apna model,margin,0.1239,0.3333
+BM25 + Apna model,margin,0.1475,0.3400
+BM25 + Apna model,margin,0.1711,0.3621
+BM25 + Apna model,margin,0.1947,0.3788
+BM25 + Apna model,margin,0.2212,0.3867
+BM25 + Apna model,margin,0.2448,0.3735
+BM25 + Apna model,margin,0.2684,0.3626
+BM25 + Apna model,margin,0.2950,0.3700
+BM25 + Apna model,margin,0.3186,0.3426
+BM25 + Apna model,margin,0.3422,0.3534
+BM25 + Apna model,margin,0.3658,0.3548
+BM25 + Apna model,margin,0.3923,0.3308
+BM25 + Apna model,margin,0.4159,0.3333
+BM25 + Apna model,margin,0.4395,0.3356
+BM25 + Apna model,margin,0.4631,0.3376
+BM25 + Apna model,margin,0.4897,0.3313
+BM25 + Apna model,margin,0.5133,0.3333
+BM25 + Apna model,margin,0.5369,0.3352
+BM25 + Apna model,margin,0.5605,0.3474
+BM25 + Apna model,margin,0.5870,0.3518
+BM25 + Apna model,margin,0.6106,0.3527
+BM25 + Apna model,margin,0.6342,0.3581
+BM25 + Apna model,margin,0.6578,0.3543
+BM25 + Apna model,margin,0.6844,0.3491
+BM25 + Apna model,margin,0.7080,0.3458
+BM25 + Apna model,margin,0.7316,0.3468
+BM25 + Apna model,margin,0.7552,0.3594
+BM25 + Apna model,margin,0.7817,0.3547
+BM25 + Apna model,margin,0.8053,0.3480
+BM25 + Apna model,margin,0.8289,0.3381
+BM25 + Apna model,margin,0.8525,0.3356
+BM25 + Apna model,margin,0.8791,0.3356
+BM25 + Apna model,margin,0.9027,0.3268
+BM25 + Apna model,margin,0.9263,0.3217
+BM25 + Apna model,margin,0.9499,0.3168
+BM25 + Apna model,margin,0.9764,0.3172
+BM25 + Apna model,margin,1.0000,0.3127
