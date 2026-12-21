@@ -20,6 +20,20 @@ This is not a "first benchmark" (others exist for Urdu and Pakistani legal text)
 
 **Honest reading:** the own model alone is weaker than BM25. Combining them (reciprocal rank fusion) improves every metric, for example Roman Urdu R@5 from 0.388 to 0.450, but the gain is modest because the training set is small. The test set was evaluated once, with the best epoch chosen on the validation set. No pretrained multilingual model has been compared yet.
 
+## Abstaining when unsure (confidence)
+
+For legal questions a wrong answer can cost more than no answer, so `scripts/confidence_eval.py` measures what happens if the system says "I don't know" when its top score is low. Precision@1 (the top section is the right one) when answering only the highest-confidence questions, using the top score as the signal:
+
+| Method | All 339 | Top 75% | Top 50% | Top 25% | Top 10% |
+|---|---|---|---|---|---|
+| BM25 | 0.257 | 0.311 | 0.382 | 0.459 | 0.618 |
+| Own model alone | 0.168 | 0.217 | 0.235 | 0.282 | 0.382 |
+| BM25 + own model | 0.313 | 0.390 | 0.471 | 0.635 | 0.618 |
+
+![Coverage vs precision](results/confidence_curve.png)
+
+**Reading:** answering every question, the combined system puts a wrong section at rank 1 about 69% of the time. Answering only the 50% most confident questions raises precision to about 47%, and the top 25% to about 64%. So the score carries some signal, but it is not enough on its own for legal use. Caveats: the top 10% is only 34 questions, so that column is noisy; the test set is AI-reviewed and a section counted wrong may sometimes be an acceptable alternative; only one confidence signal per method is shown here (the margin between rank 1 and rank 2 is also saved in `results/`), and calibration (how well scores match real correctness) was not measured. The 100% column matches R@1 (the fusion figure differs from the table above by one question because this script fuses full score lists, not the top 100).
+
 ## About the test set
 
 The 339 test questions are **AI-reviewed, not human-verified.** Each drafted question was checked by an AI model for whether the mapped section really answers it; 43 of 382 candidates were rejected (see `data/qa/test_review.csv`). A human spot-check (for example 30 rows) is recommended before relying on the numbers for anything serious.
@@ -37,6 +51,7 @@ Files: `my_tokenizer.py`, `my_model.py`, `my_train.py`, `my_retriever.py`, weigh
 | `scripts/prepare.py` | Build `data/clean/sections.jsonl` (act, section, title, text) from `data/clean/combined_legal_dataset.csv` |
 | `scripts/draft_questions.py` | LLM-drafted lay questions per section (drafts only; the test set is AI-reviewed) |
 | `scripts/eval_retrieval.py` | Recall@1/5/10 and MRR for BM25 and the own model, per language |
+| `scripts/confidence_eval.py` | Coverage vs precision when abstaining on low scores; writes `results/` (per-question scores, curve CSV, graph) |
 | `ulex/bm25.py` | BM25 implemented from scratch (baseline) |
 | `my_*.py`, `model.pt`, `vocab.json` | The own retriever and its trained weights |
 | `data/clean/combined_legal_dataset.csv`, `data/qa/questions_clean.csv`, `data/qa/test_review.csv` | Source dataset, questions and the AI review of the test split (see `DATA.md`) |
@@ -58,6 +73,7 @@ pip install -r requirements.txt
 python scripts/prepare.py                                     # builds data/clean/sections.jsonl
 python scripts/eval_retrieval.py                              # BM25 baseline on the reviewed test set
 python scripts/eval_retrieval.py --retriever my_retriever     # adds the own model and the fusion
+python scripts/confidence_eval.py --retriever my_retriever    # abstention curve, writes results/
 python rag.py search "notice to terminate a monthly lease"
 ```
 
