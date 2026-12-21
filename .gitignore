@@ -1,0 +1,11 @@
+# data aur secrets kabhi push na karein
+data/raw/
+data/clean/
+data/qa/questions.csv
+runs/
+*.pt
+*.onnx
+.env
+*.key
+__pycache__/
+*.pyc

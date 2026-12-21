@@ -1,0 +1,4 @@
+numpy
+pypdf
+truststore
+torch   # sirf apna model train/naapne ke liye

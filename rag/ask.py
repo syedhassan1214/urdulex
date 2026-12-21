@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ask.py: RAG agent. Sawal -> BM25 se top dafaat -> Gemini jawab likhta hai, sirf in dafaat ke hawale se.
 Pehle apni key set karein (sirf is Command Prompt window ke liye, kahin file mein mat likhein):
-  set GEMINI_API_KEY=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
+  set GEMINI_API_KEY=aapki_key
 Phir:  python rag\\ask.py "Can a landlord evict a tenant without notice?"
 Sawal Urdu/Roman Urdu mein bhi de sakte hain: Gemini pehle use English search mein badalta hai.
 Ye qanooni mashwara nahi, sirf maloomat hai.
@@ -53,9 +53,11 @@ def llm(system, user, max_tokens=900):
 
 def answer(rows, bm, question):
     # 1) sawal se 3 English search queries (qanooni alfaaz ke saath): BM25 sirf lafz milata hai, matlab nahi
-    qs_txt = llm("You help search an English corpus of Pakistani statutes (Penal Code, CrPC, Transfer of Property Act, Qanun-e-Shahadat, Limitation Act, Muslim Family Laws, Police law). "
-                 "Turn the user's question into 3 different short English search queries, one per line, using precise legal terms and likely section titles "
-                 "(e.g. lease, determination of lease, notice to quit, ejectment, tenant, eviction). Output only the 3 lines.", question, 150)
+    qs_txt = llm("You help search an English corpus of Pakistani statutes: Penal Code, Code of Criminal Procedure, Transfer of Property Act, Qanun-e-Shahadat Order, Limitation Act, Muslim Family Laws Ordinance, Police law. "
+                 "Entries look like 'Section 106 of Transfer of Property Act (Duration of certain leases in absence of written contract)'. "
+                 "First recall which Act and which sections would actually answer the user's question. Then output exactly 3 search lines, one per line, "
+                 "each in the form '<Act name> <section title words>' (for a tenant eviction notice: 'Transfer of Property Act Duration of certain leases notice to quit', "
+                 "'Transfer of Property Act Determination of lease', 'Transfer of Property Act section 106 111'). Output only the 3 lines.", question, 200)
     queries = [q.strip(" -*0123456789.") for q in qs_txt.splitlines() if q.strip()][:3] or [question]
     # 2) har query ka top 8, phir Reciprocal Rank Fusion se milana
     fused = {}
